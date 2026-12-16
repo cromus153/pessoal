@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tagmon TCG - Tags para sua coleção Pokémon</title>
+    
+    <!-- Bootstrap 5.3 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Google Fonts: Anton (Display condensada) & Plus Jakarta Sans (Corpo limpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           DESIGN TOKENS & VARIÁVEIS DE IDENTIDADE VISUAL (TAGMON TCG)
+           ========================================================================== */
+        :root {
+            --tm-navy: #0f204b;          /* Fundo principal escuro (Hero & Diferenciais) */
+            --tm-navy-card: #22376b;     /* Fundo dos cards da seção Por que comprar */
+            --tm-footer-bg: #071026;     /* Fundo do rodapé */
+            --tm-gold: #f6d13a;          /* Amarelo dourado para títulos de impacto */
+            --tm-ml-yellow: #ffd100;     /* Amarelo Mercado Livre */
+            --tm-ml-yellow-hover: #e6bc00;
+            --tm-shopee-orange: #ee4d2d; /* Laranja-avermelhado Shopee */
+            --tm-shopee-hover: #d84326;
+            --tm-hero-btn: #f04e23;      /* Vermelho/Laranja do botão principal no Hero */
+            --tm-card-light: #f4f5f7;    /* Cinza claro suave dos cards de produtos */
+            --tm-text-dark: #111d3c;     /* Texto escuro principal */
+            --tm-text-muted: #5a657d;    /* Texto secundário / descrições */
+        }
+
+        /* ==========================================================================
+           ESTILOS GERAIS E TIPOGRAFIA
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--tm-text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-display {
+            font-family: 'Anton', Impact, sans-serif;
+            letter-spacing: 0.015em;
+            text-transform: uppercase;
+        }
+
+        /* Container centralizado padrão para manter equilíbrio visual em todas as telas */
+        .main-container {
+            max-width: 960px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        /* ==========================================================================
+           1. SEÇÃO HERO (CENTRALIZADA E RESPONSIVA)
+           ========================================================================== */
+        .hero-section {
+            background-color: var(--tm-navy);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            padding: 3rem 0 3.5rem 0;
+        }
+
+        @media (min-width: 992px) {
+            .hero-section {
+                padding: 4rem 0 4.5rem 0;
+            }
+        }
+
+        /* Badge branco arredondado com o logo TAGMON */
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 0.7rem 1.75rem;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+            margin-bottom: 1.85rem;
+            transition: transform 0.25s ease;
+        }
+
+        .brand-badge:hover {
+            transform: translateY(-2px);
+        }
+
+        .brand-badge img {
+            max-height: 64px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Título principal dourado condensado */
+        .hero-title {
+            color: var(--tm-gold);
+            font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+            line-height: 1.04;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-subtitle {
+            color: #e6ecf8;
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 400;
+            max-width: 440px;
+            margin-bottom: 1.85rem;
+        }
+
+        /* Botão Pílula CTA Hero */
+        .btn-hero-ml {
+            display: inline-block;
+            background-color: var(--tm-hero-btn);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 0.78rem 1.85rem;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            box-shadow: 0 6px 18px rgba(240, 78, 35, 0.38);
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-ml:hover {
+            background-color: #d94118;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(240, 78, 35, 0.48);
+        }
+
+        /* Painel visual das cartas Pokémon TCG centralizado */
+        .hero-visual-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            background-color: #091534;
+            max-width: 440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .hero-cards-visual {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        @media (min-width: 992px) {
+            .hero-cards-visual {
+                height: 390px;
+            }
+        }
+
+        /* ==========================================================================
+           2. SEÇÃO NOSSAS TAGS (FUNDO BRANCO + 3 CARDS HORIZONTAIS CENTRALIZADOS)
+           ========================================================================== */
+        .tags-section {
+            background-color: #ffffff;
+            padding: 4.5rem 0 5rem 0;
+        }
+
+        .section-title-dark {
+            color: var(--tm-navy);
+            font-size: clamp(2.15rem, 3.8vw, 2.8rem);
+            line-height: 1.05;
+            margin-bottom: 0.45rem;
+        }
+
+        .section-subtitle-muted {
+            color: var(--tm-text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Estrutura de cada linha de produto (Imagem à esquerda + Cartão cinza à direita) */
+        .product-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.65rem;
+        }
+
+        .product-row:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (min-width: 768px) {
+            .product-row {
+                flex-direction: row;
+                align-items: stretch;
+                gap: 1.2rem;
+            }
+        }
+
+        /* Caixa da imagem à esquerda */
+        .product-img-wrapper {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 340px;
+            height: 215px;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #ffffff;
+            border: 1px solid #eceef2;
+            box-shadow: 0 4px 14px rgba(15, 32, 75, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .product-img-wrapper {
+                width: 270px;
+                max-width: none;
+                height: 182px;
+            }
+        }
+
+        .product-img-wrapper img,
+        .product-img-wrapper svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .product-row:hover .product-img-wrapper img,
+        .product-row:hover .product-img-wrapper svg {
+            transform: scale(1.04);
+        }
+
+        /* Cartão cinza claro arredondado à direita */
+        .product-info-card {
+            flex: 1;
+            width: 100%;
+            background-color: var(--tm-card-light);
+            border-radius: 16px;
+            padding: 1.65rem 1.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        @media (min-width: 768px) {
+            .product-info-card {
+                text-align: left;
+            }
+        }
+
+        .product-row:hover .product-info-card {
+            box-shadow: 0 8px 24px rgba(15, 32, 75, 0.07);
+        }
+
+        .product-title {
+            color: var(--tm-navy);
+            font-size: 1.65rem;
+            line-height: 1.1;
+            margin-bottom: 0.45rem;
+        }
+
+        .product-desc {
+            color: #4b556b;
+            font-size: 0.92rem;
+            line-height: 1.48;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Botões Pílula de Compra (Mercado Livre & Shopee) */
+        .buy-buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .buy-buttons-group {
+                justify-content: flex-start;
+            }
+        }
+
+        .btn-buy-ml {
+            background-color: var(--tm-ml-yellow);
+            color: #141c2e;
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 0.62rem 1.4rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 190px;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-buy-ml:hover {
+            background-color: var(--tm-ml-yellow-hover);
+            color: #0b1120;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 209, 0, 0.42);
+        }
+
+        .btn-buy-shopee {
+            background-color: var(--tm-shopee-orange);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 0.62rem 1.4rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 190px;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-buy-shopee:hover {
+            background-color: var(--tm-shopee-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(238, 77, 45, 0.38);
+        }
+
+        /* ==========================================================================
+           3. SEÇÃO POR QUE COMPRAR COM A GENTE (AZUL MARINHO + 3 CARDS CENTRALIZADOS)
+           ========================================================================== */
+        .why-section {
+            background-color: var(--tm-navy);
+            padding: 4.5rem 0 5rem 0;
+            color: #ffffff;
+        }
+
+        .why-section-title {
+            color: var(--tm-gold);
+            font-size: clamp(2rem, 3.6vw, 2.7rem);
+            line-height: 1.08;
+            margin-bottom: 2.25rem;
+        }
+
+        .benefit-card {
+            background-color: var(--tm-navy-card);
+            border-radius: 16px;
+            padding: 1.85rem 1.65rem;
+            height: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-3px);
+            background-color: #273f7a;
+        }
+
+        .benefit-title {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: 1.48rem;
+            letter-spacing: 0.015em;
+            line-height: 1.15;
+            margin-bottom: 0.6rem;
+            color: #ffffff;
+        }
+
+        .benefit-title.text-gold {
+            color: var(--tm-gold) !important;
+        }
+
+        .benefit-text {
+            color: #d6e0f5;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           4. RODAPÉ ESCURO (#071026) CENTRALIZADO
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--tm-footer-bg);
+            color: #ffffff;
+            padding: 2.75rem 0 3rem 0;
+        }
+
+        .footer-brand {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.02em;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .footer-tagline {
+            color: #c2cde3;
+            font-size: 0.88rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-copy {
+            color: #6b7894;
+            font-size: 0.78rem;
+            margin-bottom: 0;
+        }
+
+        .footer-ml-link {
+            color: var(--tm-gold);
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .footer-ml-link:hover {
+            color: #ffe366;
+            text-decoration: underline;
+        }
+
+        /* Seção Carrossel de Destaques */
+.destaques-section {
+  background-color: #ffffff;
+  padding: 50px 0 10px;
+}
+
+.destaques-title {
+  font-family: 'Anton', sans-serif;
+  color: #0f204b;
+  font-size: 2.2rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.destaques-subtitle {
+  color: #555e6d;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+.destaque-card {
+  background-color: #f4f5f7;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #e6e8ec;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.destaque-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 32, 75, 0.1);
+}
+
+.destaque-badge {
+  background-color: #f6d13a;
+  color: #0f204b;
+  font-weight: 800;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: 12px;
+  align-self: flex-start;
+}
+
+.destaque-img-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+}
+
+.destaque-img-wrapper img {
+  max-height: 155px;
+  width: auto;
+  object-fit: contain;
+}
+
+.destaque-card h3 {
+  font-family: 'Anton', sans-serif;
+  color: #0f204b;
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.destaque-card p {
+  color: #555e6d;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.btn-destaque-ml {
+  background-color: #f6d13a;
+  color: #0f204b;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border-radius: 50px;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  margin-bottom: 8px;
+  transition: filter 0.2s;
+}
+
+.btn-destaque-ml:hover {
+  filter: brightness(0.95);
+  color: #0f204b;
+}
+
+.btn-destaque-shopee {
+  background-color: #ee4d2d;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border-radius: 50px;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  transition: filter 0.2s;
+}
+
+.btn-destaque-shopee:hover {
+  filter: brightness(0.92);
+  color: #ffffff;
+}
+
+/* Wrapper com espaço lateral para as setas não cobrirem os cards */
+#carouselDestaques {
+  padding: 0 54px;
+}
+
+#carouselDestaques .carousel-inner {
+  padding: 8px 4px 16px;
+}
+
+/* Botões de Anterior / Próximo alinhados fora dos cards */
+#carouselDestaques .carousel-control-prev,
+#carouselDestaques .carousel-control-next {
+  width: 42px;
+  height: 42px;
+  background-color: #0f204b;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 1;
+  box-shadow: 0 4px 12px rgba(15, 32, 75, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#carouselDestaques .carousel-control-prev:hover,
+#carouselDestaques .carousel-control-next:hover {
+  background-color: #1c3575;
+  transform: translateY(-50%) scale(1.06);
+}
+
+#carouselDestaques .carousel-control-prev {
+  left: 0;
+}
+
+#carouselDestaques .carousel-control-next {
+  right: 0;
+}
+
+#carouselDestaques .carousel-control-prev-icon,
+#carouselDestaques .carousel-control-next-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Indicadores (bolinhas) centralizados e bem espaçados */
+#carouselDestaques .carousel-indicators {
+  position: static;
+  margin: 12px 0 0;
+  gap: 8px;
+}
+
+#carouselDestaques .carousel-indicators [data-bs-target] {
+  background-color: #0f204b;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0;
+  opacity: 0.35;
+}
+
+#carouselDestaques .carousel-indicators .active {
+  opacity: 1;
+}
+
+/* Ajuste no celular para manter espaço confortável */
+@media (max-width: 767px) {
+  #carouselDestaques {
+    padding: 0 38px;
+  }
+
+  #carouselDestaques .carousel-control-prev,
+  #carouselDestaques .carousel-control-next {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Seção Como Funciona a Tag */
+.como-funciona-section {
+  background-color: #f4f5f7;
+  padding: 64px 0;
+  border-top: 1px solid #e6e8ec;
+  border-bottom: 1px solid #e6e8ec;
+}
+
+.como-funciona-title {
+  font-family: 'Anton', sans-serif;
+  color: #0f204b;
+  font-size: 2.3rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.como-funciona-subtitle {
+  color: #555e6d;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.anatomia-wrapper {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(15, 32, 75, 0.08);
+  border: 1px solid #e6e8ec;
+}
+
+.anatomia-img-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #eceff3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anatomia-img-box img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.camada-card {
+  background-color: #f8f9fb;
+  border-left: 5px solid #0f204b;
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+}
+
+.camada-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 6px 18px rgba(15, 32, 75, 0.08);
+}
+
+.camada-card.destaque-camada {
+  border-left-color: #f6d13a;
+}
+
+.camada-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f204b;
+  color: #f6d13a;
+  font-family: 'Anton', sans-serif;
+  font-size: 0.9rem;
+  padding: 3px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.camada-card h3 {
+  font-family: 'Anton', sans-serif;
+  color: #0f204b;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.camada-card p {
+  color: #4a5362;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.camada-tag-cor {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f204b;
+  background-color: #e9ecf2;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+  .como-funciona-section {
+    padding: 48px 0;
+  }
+
+  .anatomia-wrapper {
+    padding: 20px;
+  }
+
+  .como-funciona-title {
+    font-size: 1.9rem;
+  }
+}
+
+/* Seção Opiniões dos Compradores */
+.avaliacoes-section {
+  background-color: #ffffff;
+  padding: 64px 0;
+}
+
+.avaliacoes-title {
+  font-family: 'Anton', sans-serif;
+  color: #0f204b;
+  font-size: 2.3rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.avaliacoes-subtitle {
+  color: #555e6d;
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.avaliacoes-resumo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f4f5f7;
+  border: 1px solid #e6e8ec;
+  border-radius: 50px;
+  padding: 8px 20px;
+  margin-bottom: 36px;
+  font-size: 0.92rem;
+  color: #0f204b;
+  font-weight: 600;
+}
+
+.avaliacoes-resumo .nota-destaque {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.25rem;
+  color: #0f204b;
+}
+
+.review-card {
+  background-color: #f8f9fb;
+  border: 1px solid #e6e8ec;
+  border-radius: 16px;
+  padding: 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 32, 75, 0.08);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.review-stars {
+  display: inline-flex;
+  gap: 3px;
+  color: #3483fa;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.review-stars .star-empty {
+  color: #cbd5e1;
+}
+
+.review-date {
+  color: #8c95a4;
+  font-size: 0.8rem;
+}
+
+.review-variant {
+  display: inline-block;
+  background-color: #e9ecf2;
+  color: #0f204b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.review-photos {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.review-photo-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #dde1e7;
+  background-color: #e9ecf2;
+}
+
+.review-text {
+  color: #2c3440;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #e6e8ec;
+  padding-top: 12px;
+  font-size: 0.78rem;
+  color: #555e6d;
+  font-weight: 600;
+}
+
+.review-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #0f204b;
+}
+
+.review-verified-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #f6d13a;
+  display: inline-block;
+}
+
+@media (max-width: 767px) {
+  .avaliacoes-section {
+    padding: 48px 0;
+  }
+
+  .avaliacoes-title {
+    font-size: 1.9rem;
+  }
+}
+    </style>
+
+    <header class="hero-section">
+        <div class="main-container">
+            <div class="row g-4 g-lg-5 align-items-center justify-content-center">
+                
+                <!-- Coluna Esquerda (Centralizada no mobile, alinhada com equilíbrio no desktop) -->
+                <div class="col-12 col-lg-6 d-flex flex-column align-items-center align-items-lg-start text-center text-lg-start">
+                    <!-- Badge Branco Arredondado com o arquivo local logo.png -->
+                    <a href="#" class="text-decoration-none" aria-label="Tagmon TCG" style="max-width: 180px;" >
+                        <img 
+                            src="logo.png" 
+                            alt="Logo Tagmon" 
+                            class="img-fluid"
+                            onerror="this.onerror=null; this.src='https://placehold.co/220x90/ffffff/0f204b?text=TAGMON+TCG';"
+                        >
+                    </a>
+
+                    <!-- Título em Amarelo Dourado Condensado -->
+                    <h1 class="hero-title font-display">
+                        TAGS PARA SUA COLEÇÃO POKÉMON
+                    </h1>
+
+                    <!-- Subtítulo -->
+                    <p class="hero-subtitle mx-auto mx-lg-0">
+                        Organize, identifique e valorize cada carta da sua coleção. Escolha sua tag e compre direto na loja.
+                    </p>
+
+                    <!-- Botão CTA Principal -->
+                    <div>
+                        <a href="#nossas-tags" class="btn-hero-ml">
+                            Ver produtos
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Imagem das cartas Pokémon TCG -->
+                <div class="col-12 col-lg-6 d-flex justify-content-center">
+                    <div class="hero-visual-card">
+                        <img 
+                            src="banner.jpeg" 
+                            alt="Tags" 
+                            class="hero-cards-visual"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/132c68/f6d13a?text=Pokemon+TCG+Cards';"
+                        >
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- SEÇÃO COMO FUNCIONA A TAG -->
+<section class="como-funciona-section" id="como-funciona">
+  <div class="main-container text-center">
+    <h2 class="como-funciona-title">COMO FUNCIONA A NOSSA TAG</h2>
+    <p class="como-funciona-subtitle">
+      Conheça a estrutura em 3 camadas desenvolvida para dar acabamento premium, brilho 3D e máxima durabilidade para sua coleção.
+    </p>
+
+    <div class="anatomia-wrapper">
+      <div class="row g-4 align-items-center">
+
+        <!-- Coluna da Imagem (Salve a foto como como_funciona_a_tag.jpg na mesma pasta) -->
+        <div class="col-12 col-lg-5">
+          <div class="anatomia-img-box">
+            <img
+              src="como_funciona_a_tag.jpeg"
+              alt="Estrutura em 3 camadas da Tagmon: Cobertura Vitrificada, Adesivo Metálico Laminado e Base Sólida em ABS"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+
+        <!-- Coluna com as 3 Camadas Explicadas -->
+        <div class="col-12 col-lg-7">
+          <div class="d-flex flex-column gap-3">
+
+            <!-- Camada 1: Topo -->
+            <div class="camada-card">
+              <span class="camada-numero">CAMADA 01 · TOPO</span>
+              <h3>Cobertura Vitrificada</h3>
+              <p>
+                Camada de resina líquida de dois componentes (<strong>epóxi</strong>), aplicada sobre a arte para garantir brilho intenso, profundidade visual e <strong>proteção 3D</strong> contra riscos.
+              </p>
+            </div>
+
+            <!-- Camada 2: Meio -->
+            <div class="camada-card destaque-camada">
+              <span class="camada-numero">CAMADA 02 · ARTE</span>
+              <h3>Adesivo Metálico Laminado</h3>
+              <p>
+                Vinil <strong>holográfico / metálico</strong> de alta definição com gráficos exclusivos da coleção, fixado com precisão através de <strong>laminação a quente</strong>.
+              </p>
+            </div>
+
+            <!-- Camada 3: Base -->
+            <div class="camada-card">
+              <span class="camada-numero">CAMADA 03 · ESTRUTURA</span>
+              <h3>Base Sólida</h3>
+              <p>
+                Estrutura rígida de <strong>plástico ABS impresso em 3D</strong> no formato exato da tag, com encaixe para argola metálica e resistência para o dia a dia.
+              </p>
+              <span class="camada-tag-cor">Disponível nas bases: Preto ou Branco</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- SEÇÃO CARROSSEL DE PRODUTOS EM DESTAQUE -->
+<section class="destaques-section">
+  <div class="main-container text-center">
+    <h2 class="destaques-title">PRODUTOS EM DESTAQUE</h2>
+    <p class="destaques-subtitle">Os kits e tags mais procurados pelos colecionadores de Pokémon TCG</p>
+
+    <div id="carouselDestaques" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- SLIDE 1 (Produtos 1 e 2 no Desktop / 1 por vez no Mobile) -->
+        <div class="carousel-item active">
+          <div class="row g-4 justify-content-center text-start">
+
+            <!-- Produto 1 -->
+            <div class="col-12 col-md-6">
+              <div class="destaque-card">
+                <div>
+                  <span class="destaque-badge">Mais Vendido</span>
+                  <div class="destaque-img-wrapper">
+                    <img src="produto1.png" alt="Tag Celebração de 30 Anos" class="img-fluid">
+                  </div>
+                  <h3>Tag Celebração de 30 Anos</h3>
+                </div>
+                <div>
+                  <a href="https://www.mercadolivre.com.br/pokemon-tcg-tag-para-fichario-de-cartas-de-todas-colecoes/up/MLBU5512127504?pdp_filters=item_id%3AMLB7724653496&applied_product_filters=MLBU5348194826&picker=true&quantity=1" class="btn-destaque-ml" target="_blank">Comprar -  Preto</a>
+                  <a href="https://www.mercadolivre.com.br/pokemon-tcg-tag-para-fichario-de-cartas-de-todas-colecoes/up/MLBU5348194826?pdp_filters=item_id%3AMLB7724653496&applied_product_filters=MLBU5348194826&picker=true&quantity=1" class="btn-destaque-shopee" target="_blank">Comprar - Branco</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="col-12 col-md-6">
+              <div class="destaque-card">
+                <div>
+                  <span class="destaque-badge">Destaque</span>
+                  <div class="destaque-img-wrapper">
+                    <img src="produto2.JPG" alt="Tag Reinado Delta" class="img-fluid">
+                  </div>
+                  <h3>Tag Reinado Delta</h3>
+                </div>
+                <div>
+                    <a href="https://www.mercadolivre.com.br/pokemon-tcg-tag-para-fichario-de-cartas-de-todas-colecoes/up/MLBU5467704605?pdp_filters=item_id%3AMLB7724653496&applied_product_filters=MLBU5348194826&picker=true&quantity=1" class="btn-destaque-ml" target="_blank">Comprar -  Preto</a>
+                    <a href="https://www.mercadolivre.com.br/pokemon-tcg-tag-para-fichario-de-cartas-de-todas-colecoes/up/MLBU5398331784?pdp_filters=item_id%3AMLB7724653496&applied_product_filters=MLBU5348194826&picker=true&quantity=1" class="btn-destaque-shopee" target="_blank">Comprar - Branco</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SLIDE 2 (Produtos 3 e 4) -->
+        <div class="carousel-item">
+          <div class="row g-4 justify-content-center text-start">
+
+            <!-- Produto 3 -->
+            <div class="col-12 col-md-6">
+              <div class="destaque-card">
+                <div>
+                  <span class="destaque-badge">Destaque</span>
+                  <div class="destaque-img-wrapper">
+                    <img src="produto3.png" alt="Tags por Tipo de Energia" class="img-fluid">
+                  </div>
+                  <h3>Tag Herois Excelsos</h3>
+                </div>
+                <div>
+                    <a href="https://www.mercadolivre.com.br/pokemon-tcg-tag-para-fichario-de-cartas-de-todas-colecoes/up/MLBU5512157118?pdp_filters=item_id%3AMLB7724653496&applied_product_filters=MLBU5348194826&picker=true&quantity=1" class="btn-destaque-ml" target="_blank">Comprar -  Preto</a>
+                    <a href="https://www.mercadolivre.com.br/pokemon-tcg-tag-para-fichario-de-cartas-de-todas-colecoes/up/MLBU5306718167?pdp_filters=item_id%3AMLB7724653496&applied_product_filters=MLBU5348194826&picker=true&quantity=1" class="btn-destaque-shopee" target="_blank">Comprar - Branco</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="col-12 col-md-6">
+              <div class="destaque-card">
+                <div>
+                  <span class="destaque-badge">Mais Vendido</span>
+                  <div class="destaque-img-wrapper">
+                    <img src="megaevolucao_kit.jpeg" alt="Kit Tags Set Megaevolução" class="img-fluid">
+                  </div>
+                  <h3>Kit Tags Set Megaevolução</h3>
+                </div>
+                <div>
+                  <a href="https://www.mercadolivre.com.br/kit-tags-pokemon-megaevolucao/up/MLBU5581360058?pdp_filters=item_id%3AMLB5413328517&applied_product_filters=MLBU5581360058&picker=true&quantity=1" class="btn-destaque-ml" target="_blank">Comprar -  Preto</a>
+                  <a href="https://www.mercadolivre.com.br/kit-tags-pokemon-megaevolucao/up/MLBU5418311036?pdp_filters=item_id%3AMLB5413328517&applied_product_filters=MLBU5581360058&picker=true&quantity=1" class="btn-destaque-shopee" target="_blank">Comprar - Branco</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Setas de Navegação -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselDestaques" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselDestaques" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+      </button>
+
+      <!-- Indicadores (Bolinhas) -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselDestaques" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselDestaques" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ========================================================================
+         2. SEÇÃO NOSSAS TAGS
+         ======================================================================== -->
+    <section id="nossas-tags" class="tags-section">
+        <div class="main-container">
+            
+            <!-- Cabeçalho Centralizado da Seção -->
+            <div class="text-center">
+                <h2 class="section-title-dark font-display">NOSSAS TAGS</h2>
+                <p class="section-subtitle-muted">Escolha o modelo ideal e compre na loja de sua preferência.</p>
+            </div>
+
+            <!-- CARD 1: TAG CLÁSSICA -->
+            <article class="product-row">
+                 <div class="product-img-wrapper">
+                    <img 
+                        src="megaevolucao_kit.jpeg" 
+                        alt="Cartas Pokémon holográficas protegidas em toploader rígido"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x300/1b365d/f6d13a?text=Tag+Premium';"
+                    >
+                </div>
+
+                <div class="product-info-card">
+                    <h3 class="product-title font-display">TAGs MEGAEVOLUÇÃO</h3>
+                    <p class="product-desc">Todas as tags do set MEGAEVOLUÇÃO disponiveis</p>
+                    <div class="buy-buttons-group">
+                        <a href="https://www.mercadolivre.com.br/pokemon-tcg-tag-para-fichario-de-cartas-de-todas-colecoes/up/MLBU5348194826?pdp_filters=item_id%3AMLB7724653496&applied_product_filters=MLBU5348194826&picker=true&quantity=1" target="_blank" rel="noopener noreferrer" class="btn-buy-ml" onclick="notifyRedirect(event, 'Tag Clássica', 'Mercado Livre')">
+                            Comprar no Mercado Livre
+                        </a>
+                        <a href="https://shopee.com.br/product/395962935/58269283680/" target="_blank" rel="noopener noreferrer" class="btn-buy-shopee" onclick="notifyRedirect(event, 'Tag Clássica', 'Shopee')">
+                            Comprar na Shopee
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 2: TAG PREMIUM -->
+            <article class="product-row">
+                <div class="product-img-wrapper">
+                    <img 
+                        src="escarlate_violeta_kit.png" 
+                        alt="Cartas Pokémon holográficas protegidas em toploader rígido"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x300/1b365d/f6d13a?text=Tag+Premium';"
+                    >
+                </div>
+
+                <div class="product-info-card">
+                    <h3 class="product-title font-display">TAGs ESCARLATE E VIOLETA</h3>
+                    <p class="product-desc">Todas as tags do set Escarlate e Violeta disponiveis.</p>
+                    <div class="buy-buttons-group">
+                        <a href="https://www.mercadolivre.com.br/tag-pokemon-set-escarlate-e-violeta/up/MLBU5521019770?pdp_filters=item_id%3AMLB5387820509&applied_product_filters=MLBU5521040800&picker=true&quantity=1" target="_blank" rel="noopener noreferrer" class="btn-buy-ml" onclick="notifyRedirect(event, 'Tag Premium', 'Mercado Livre')">
+                            Comprar no Mercado Livre
+                        </a>
+                        <a href="https://shopee.com.br/product/395962935/58272784941/" target="_blank" rel="noopener noreferrer" class="btn-buy-shopee" onclick="notifyRedirect(event, 'Tag Premium', 'Shopee')">
+                            Comprar na Shopee
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 3: KIT COLEÇÃO COMPLETA -->
+            <article class="product-row">
+                 <div class="product-img-wrapper">
+                    <img 
+                        src="kits_todos.jpeg" 
+                        alt="Cartas Pokémon holográficas protegidas em toploader rígido"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x300/1b365d/f6d13a?text=Tag+Premium';"
+                    >
+                </div>
+
+                <div class="product-info-card">
+                    <h3 class="product-title font-display">KIT COLEÇÃO COMPLETA</h3>
+                    <p class="product-desc">MEGAEVOLUÇÃO e Escarlate e Violeta.</p>
+                    <div class="buy-buttons-group">
+                        <a href="https://www.mercadolivre.com.br/kit-tags-pokemon-megaevolucao/up/MLBU5418311036?pdp_filters=item_id%3AMLB7759156872#polycard_client=mshops-appearance-api&component=collection_grid&wid=MLB7759156872&title=Produtos+recomendados&tracking_id=e38bef218bca78f08f55ff02196b8d3a&sid=storefronts&global_position=6" target="_blank" rel="noopener noreferrer" class="btn-buy-ml" onclick="notifyRedirect(event, 'Kit Coleção Completa', 'Mercado Livre')">
+                           MEGAEVOLUÇÃO - Mercado Livre
+                        </a>
+                            <a href="https://www.mercadolivre.com.br/kit-tags-pokemon-escarlate-e-violeta/up/MLBU5533632552?pdp_filters=item_id%3AMLB5393576409#polycard_client=mshops-appearance-api&component=collection_grid&wid=MLB5393576409&title=Produtos+recomendados&tracking_id=e38bef218bca78f08f55ff02196b8d3a&sid=storefronts&global_position=6" target="_blank" rel="noopener noreferrer" class="btn-buy-shopee" onclick="notifyRedirect(event, 'Tag Premium', 'Shopee')">
+                           Escarlate e Violeta - Mercado Livre
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================
+         3. SEÇÃO POR QUE COMPRAR COM A GENTE
+         ======================================================================== -->
+    <section class="why-section">
+        <div class="main-container">
+            <h2 class="why-section-title font-display text-center">POR QUE COMPRAR COM A GENTE</h2>
+
+            <div class="row g-3 g-md-4 justify-content-center">
+                <!-- Card 1 -->
+                <div class="col-12 col-md-4">
+                    <div class="benefit-card">
+                        <h3 class="benefit-title">Fácil de encontrar</h3>
+                        <p class="benefit-text">
+                            Cada tag ajuda a identificar a carta, a coleção e a raridade.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-12 col-md-4">
+                    <div class="benefit-card">
+                        <h3 class="benefit-title">Feitas para proteger</h3>
+                        <p class="benefit-text">
+                            Materiais pensados para manter suas cartas organizadas e seguras.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Título em Amarelo Dourado conforme referência) -->
+                <div class="col-12 col-md-4">
+                    <div class="benefit-card">
+                        <h3 class="benefit-title text-gold">Compre onde preferir</h3>
+                        <p class="benefit-text">
+                            Escolha o Mercado Livre ou a Shopee e finalize na plataforma que você já usa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO OPINIÕES DOS COMPRADORES -->
+<section class="avaliacoes-section" id="avaliacoes">
+  <div class="main-container text-center">
+    <h2 class="avaliacoes-title">OPINIÕES DOS COMPRADORES</h2>
+    <p class="avaliacoes-subtitle">
+      Veja o que colecionadores reais estão dizendo sobre a qualidade das nossas tags
+    </p>
+
+    <div class="avaliacoes-resumo">
+      <span class="nota-destaque">4.9</span>
+      <span class="review-stars" aria-label="4.9 de 5 estrelas">★★★★★</span>
+      <span>Avaliações verificadas no Mercado Livre</span>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Avaliação 1 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="review-card">
+          <div>
+            <div class="review-header">
+              <div class="review-stars" aria-label="5 estrelas">★★★★★</div>
+              <span class="review-date">Há 1 mês</span>
+            </div>
+            <span class="review-variant">Cor: Reinado Delta</span>
+            <div class="review-photos">
+              <img src="avaliacoes/avaliacao-1a.png" alt="Foto do cliente - Reinado Delta" class="review-photo-thumb">
+              <img src="avaliacoes/avaliacao-1b.png" alt="Embalagem holográfica Tagmon" class="review-photo-thumb">
+            </div>
+            <p class="review-text">
+              "Muito lindo o produto e o lojista foi super cuidadoso! Parabéns e com certeza vou comprar mais."
+            </p>
+          </div>
+          <div class="review-footer">
+            <span class="review-verified"><span class="review-verified-dot"></span> Compra verificada</span>
+            <span>Mercado Livre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avaliação 2 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="review-card">
+          <div>
+            <div class="review-header">
+              <div class="review-stars" aria-label="5 estrelas">★★★★★</div>
+              <span class="review-date">Há 1 mês</span>
+            </div>
+            <span class="review-variant">Cor: Reinado Delta</span>
+            <div class="review-photos">
+              <img src="avaliacoes/avaliacao-2a.png" alt="Tags Reinado Delta e brinde" class="review-photo-thumb">
+            </div>
+            <p class="review-text">
+              "Segunda compra minha com a loja e as tags são muito bem feitas, perfeitas! A entrega é super rápida e os atendentes são super simpáticos e mandam até brindes, recomendo muito a loja!"
+            </p>
+          </div>
+          <div class="review-footer">
+            <span class="review-verified"><span class="review-verified-dot"></span> Compra verificada</span>
+            <span>Mercado Livre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avaliação 3 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="review-card">
+          <div>
+            <div class="review-header">
+              <div class="review-stars" aria-label="5 estrelas">★★★★★</div>
+              <span class="review-date">Há 3 semanas</span>
+            </div>
+            <span class="review-variant">Cor: Escuridão Absoluta</span>
+            <div class="review-photos">
+              <img src="avaliacoes/avaliacao-3a.png" alt="Tag Escuridão Absoluta embalada" class="review-photo-thumb">
+            </div>
+            <p class="review-text">
+              "Produto muito bom e muito bem embalado, nas próximas coleções vou comprar mais."
+            </p>
+          </div>
+          <div class="review-footer">
+            <span class="review-verified"><span class="review-verified-dot"></span> Compra verificada</span>
+            <span>Mercado Livre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avaliação 4 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="review-card">
+          <div>
+            <div class="review-header">
+              <div class="review-stars" aria-label="5 estrelas">★★★★★</div>
+              <span class="review-date">Há 1 mês</span>
+            </div>
+            <span class="review-variant">Cor: Caos Ascendente - Preto</span>
+            <div class="review-photos">
+              <img src="avaliacoes/avaliacao-4a.png" alt="Tag Caos Ascendente - Preto" class="review-photo-thumb">
+            </div>
+            <p class="review-text">
+              "Muito bom produto. Parabéns ao vendedor."
+            </p>
+          </div>
+          <div class="review-footer">
+            <span class="review-verified"><span class="review-verified-dot"></span> Compra verificada</span>
+            <span>Mercado Livre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avaliação 5 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="review-card">
+          <div>
+            <div class="review-header">
+              <div class="review-stars" aria-label="5 estrelas">★★★★★</div>
+              <span class="review-date">Há 1 mês</span>
+            </div>
+            <span class="review-variant">Cor: Megaevolução - Preto</span>
+            <div class="review-photos">
+              <img src="avaliacoes/avaliacao-5a.png" alt="Tag Megaevolução - Preto" class="review-photo-thumb">
+            </div>
+            <p class="review-text">
+              "Muito bom o produto. Parabéns ao vendedor."
+            </p>
+          </div>
+          <div class="review-footer">
+            <span class="review-verified"><span class="review-verified-dot"></span> Compra verificada</span>
+            <span>Mercado Livre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avaliação 6 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="review-card">
+          <div>
+            <div class="review-header">
+              <div class="review-stars" aria-label="4 estrelas">
+                ★★★★<span class="star-empty">★</span>
+              </div>
+              <span class="review-date">Há 4 semanas</span>
+            </div>
+            <span class="review-variant">Cor: Troca</span>
+            <div class="review-photos">
+              <img src="avaliacoes/avaliacao-6a.png" alt="Tag Troca no fichário" class="review-photo-thumb">
+            </div>
+            <p class="review-text">
+              "Adoreiii."
+            </p>
+          </div>
+          <div class="review-footer">
+            <span class="review-verified"><span class="review-verified-dot"></span> Compra verificada</span>
+            <span>Mercado Livre</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avaliação 7 -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="review-card">
+          <div>
+            <div class="review-header">
+              <div class="review-stars" aria-label="4 estrelas">
+                ★★★★<span class="star-empty">★</span>
+              </div>
+              <span class="review-date">Há 4 semanas</span>
+            </div>
+            <span class="review-variant">Cor: Celebração de 30 Anos - Preto</span>
+            <div class="review-photos">
+              <img src="avaliacoes/avaliacao-7a.png" alt="Tag Celebração de 30 Anos" class="review-photo-thumb">
+            </div>
+            <p class="review-text">
+              "Toppppp."
+            </p>
+          </div>
+          <div class="review-footer">
+            <span class="review-verified"><span class="review-verified-dot"></span> Compra verificada</span>
+            <span>Mercado Livre</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ========================================================================
+         4. RODAPÉ ESCURO
+         ======================================================================== -->
+    <footer class="site-footer">
+        <div class="main-container">
+            <div class="d-flex flex-column align-items-center text-center gap-2">
+                <div class="footer-brand">TAGMON TCG</div>
+                <p class="footer-tagline mb-1">Tags para coleções de Pokémon TCG.</p>
+                <a href="https://www.mercadolivre.com.br" target="_blank" rel="noopener noreferrer" class="footer-ml-link my-1">
+                    Loja no Mercado Livre
+                </a>
+                <p class="footer-copy mt-2">© 2026 Tagmon. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast de feedback visual não-intrusivo -->
+    <div class="custom-toast-container">
+        <div id="storeToast" class="toast align-items-center text-bg-dark border-0 rounded-4 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="storeToastMessage">
+                    Abrindo loja oficial Tagmon TCG...
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        function notifyRedirect(event, productName, marketplace) {
+            try {
+                const toastEl = document.getElementById('storeToast');
+                const toastMsg = document.getElementById('storeToastMessage');
+                if (toastEl && toastMsg && window.bootstrap) {
+                    toastMsg.textContent = `Redirecionando para ${productName} no ${marketplace}...`;
+                    const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+                    toast.show();
+                }
+            } catch (err) {
+                console.error('Erro ao exibir notificação:', err);
+            }
+        }
+    </script>
+</body>
+</html>
